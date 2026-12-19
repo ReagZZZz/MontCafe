@@ -12,11 +12,11 @@
     "ville": "Avranches",
     "slogan": "Mon café, torréfié place Saint-Aubert, face à la baie.",
     "sousSlogan": "Je torréfie mes grains en petites fournées, lentement, à basse température. Passez goûter avant de choisir : la dégustation est offerte.",
-    "telephone": "+33672175143",
-    "telephoneAffiche": "06 72 17 51 43",
+    "telephone": "+33233603799",
+    "telephoneAffiche": "02 33 60 37 99",
     "email": "A_CONFIRMER",
     "adresse": {
-      "rue": "5 place Saint-Aubert",
+      "rue": "3-5 Place Saint-Aubert",
       "codePostal": "50300",
       "ville": "Avranches",
       "region": "Normandie",
@@ -30,13 +30,13 @@
     "lienGoogleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJl2GeUQBVCUgRcZ8ZmKo9tyU",
     "prix": "€",
     "reseaux": {
-      "instagram": "https://www.instagram.com/montcafe_avranches",
-      "facebook": "https://www.facebook.com/share/1KQyaQ8MTW/"
+      "instagram": "https://www.instagram.com/montcafe_avranches/",
+      "facebook": "https://www.facebook.com/profile.php?id=61582421259569"
     }
   },
   "alerteVacances": "",
   "commande": {
-    "delaiRetrait": "30 minutes environ",
+    "delaiRetrait": "30 minutes",
     "formulaireAction": "https://formspree.io/f/xaeovdkn"
   },
   "horaires": {
@@ -174,6 +174,32 @@
       "texte": "Espresso, filtre, piston, italienne : dites-moi votre machine."
     }
   ],
+  "faq": [
+    {
+      "question": "Où se trouve MontCafé à Avranches ?",
+      "reponse": "MontCafé est au 3-5 Place Saint-Aubert, 50300 Avranches, dans le centre-ville. L'itinéraire Google Maps est disponible sur ce site."
+    },
+    {
+      "question": "Quels sont les horaires d'ouverture de MontCafé ?",
+      "reponse": "La boutique est ouverte le mardi et le vendredi de 10h à 12h30 et de 13h30 à 19h, le mercredi et le jeudi de 13h30 à 19h, et le samedi de 8h30 à 13h30 et de 15h à 19h. Elle est fermée le lundi et le dimanche."
+    },
+    {
+      "question": "Peut-on faire moudre son café sur place ?",
+      "reponse": "Oui. Je mouds le café à la demande en boutique, avec une mouture adaptée à votre cafetière : espresso, filtre, piston ou italienne."
+    },
+    {
+      "question": "Proposez-vous du café en grains ?",
+      "reponse": "Oui. Tous mes cafés fraîchement torréfiés sont disponibles en grains, ou moulus sur place si vous préférez."
+    },
+    {
+      "question": "Comment suivre les arrivages et l'actualité de MontCafé ?",
+      "reponse": "Suivez MontCafé sur Instagram (@montcafe_avranches) et sur Facebook. Vous pouvez aussi appeler le 02 33 60 37 99 pour savoir ce qui est disponible."
+    },
+    {
+      "question": "Comment contacter MontCafé ?",
+      "reponse": "Par téléphone au 02 33 60 37 99, en boutique au 3-5 Place Saint-Aubert à Avranches pendant les horaires d'ouverture, ou via Instagram et Facebook. Vous pouvez aussi commander à emporter depuis la page Commander."
+    }
+  ],
   "mentionsLegales": {
     "raisonSociale": "MONTCAFÉ",
     "formeJuridique": "SAS (société par actions simplifiée)",
@@ -189,6 +215,7 @@
       "adresse": "101 Townsend St, San Francisco, CA 94107, USA",
       "site": "https://www.cloudflare.com"
     },
-    "realisation": "A_CONFIRMER (ton nom / ta structure)"
+    "realisation": "IndexMap, Avranches (https://indexmap.fr)",
+    "mediateur": "A_CONFIRMER"
   }
 }

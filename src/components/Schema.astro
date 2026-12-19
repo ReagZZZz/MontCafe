@@ -1,6 +1,7 @@
 ---
 // Balisage Schema.org généré depuis site.json (aucune saisie manuelle)
-// Type double : CafeOrCoffeeShop + Store, car MontCafé torréfie ET vend des grains.
+// Type Store : MontCafé torréfie et vend son café en boutique (consommation sur place non confirmée).
+// FAQPage : reprend mot pour mot la FAQ visible (site.json > faq).
 import data from '../data/site.json';
 import { horairesSchema } from '../lib/horaires.js';
 import { horaires } from '../lib/boutique.js';
@@ -10,7 +11,7 @@ const sameAs = Object.values(c.reseaux).filter(Boolean);
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': ['CafeOrCoffeeShop', 'Store'],
+  '@type': 'Store',
   '@id': `${data.site.url}/#commerce`,
   name: c.nom,
   description: data.site.description,
@@ -18,7 +19,6 @@ const schema = {
   telephone: c.telephone,
   ...(c.email && c.email !== 'A_CONFIRMER' ? { email: c.email } : {}),
   priceRange: c.prix,
-  servesCuisine: 'Café de spécialité',
   address: {
     '@type': 'PostalAddress',
     streetAddress: c.adresse.rue,
@@ -33,5 +33,12 @@ const schema = {
   openingHoursSpecification: horairesSchema(horaires),
   ...(sameAs.length ? { sameAs } : {}),
 };
+
+const faq = (data.faq ?? []).length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.reponse } })),
+} : null;
 ---
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{faq && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}

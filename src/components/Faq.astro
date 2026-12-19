@@ -1,0 +1,49 @@
+---
+// FAQ locale (SEO + moteurs IA) : questions dans site.json > faq, reprises à l'identique dans le JSON-LD FAQPage
+import data from '../data/site.json';
+const faq = data.faq ?? [];
+---
+{faq.length > 0 && (
+  <section class="section faq" id="faq" aria-labelledby="titre-faq">
+    <div class="conteneur">
+      <h2 id="titre-faq">Questions fréquentes</h2>
+      <div class="faq__liste">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.question}</summary>
+            <p>{f.reponse}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .faq { background: var(--brume); }
+  .faq__liste { margin-top: 24px; max-width: 760px; border-top: 1px solid #33231c26; }
+  details { border-bottom: 1px solid #33231c26; }
+  summary {
+    min-height: var(--tap); padding: 14px 32px 14px 0; position: relative; cursor: pointer;
+    font-weight: 600; font-size: 1.1rem; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.4rem; color: var(--baie); transition: transform 160ms var(--ease-out); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 18px; color: var(--texte-doux); max-width: 64ch; }
+  @media (hover: hover) and (pointer: fine) {
+    summary { transition: color 160ms ease; }
+    summary:hover { color: var(--baie); }
+  }
+  /* Ouverture fluide de la réponse (Chrome 131+ ; ailleurs elle s'ouvre d'un coup, sans dommage) */
+  @supports (interpolate-size: allow-keywords) {
+    .faq__liste { interpolate-size: allow-keywords; }
+    details::details-content {
+      block-size: 0; overflow: clip;
+      transition: block-size 240ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; }
+    details p { opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out); }
+    details[open] p { opacity: 1; transform: none; }
+  }
+</style>

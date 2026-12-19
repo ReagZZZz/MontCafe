@@ -41,11 +41,11 @@ const mont = 'M96 150 L128 141 L139 124 L154 118 L159 103 L171 99 L174 84 L184 7
           </linearGradient>
         </defs>
         <rect x="-1200" y="-600" width="2800" height="750" fill="url(#ciel)" />
-        <circle cx="300" cy="62" r="20" fill="#f3efe6" />
+        <circle class="soleil" cx="300" cy="62" r="20" fill="#f3efe6" />
         <!-- Le Mont est légèrement réduit (82 %, ancré sur sa base) pour laisser de la place à la vapeur -->
-        <g transform="translate(36 27) scale(0.82)">
+        <g class="mont"><g transform="translate(36 27) scale(0.82)">
           <path d={mont} fill="#5e7179" />
-        </g>
+        </g></g>
         <!-- Le Mont fume comme une tasse de café chaud -->
         <g class="vapeur" fill="none" stroke="#5e7179" stroke-width="2.2" stroke-linecap="round">
           <path d="M195 29c-5-5 3-9-1-14s3-9-1-13" />
@@ -54,10 +54,10 @@ const mont = 'M96 150 L128 141 L139 124 L154 118 L159 103 L171 99 L174 84 L184 7
         </g>
         <rect x="-1200" y="150" width="2800" height="80" fill="url(#greve)" />
         <!-- Reflet dans le sable mouillé -->
-        <g transform="translate(36 27) scale(0.82)">
+        <g class="reflet"><g transform="translate(36 27) scale(0.82)">
           <path d={mont} fill="#5e7179" opacity=".22" transform="translate(0 300) scale(1 -1)" />
-        </g>
-        <g stroke="#e9ebe6" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+        </g></g>
+        <g class="vagues" stroke="#e9ebe6" stroke-width="1.4" stroke-linecap="round" opacity=".8">
           <path d="M20 166h90M160 172h140M40 186h60M250 190h120M90 204h170M10 218h80M300 214h80" />
           <!-- Reflets supplémentaires de part et d'autre, pour les écrans larges -->
           <path d="M430 170h120M470 198h90M420 222h150M600 182h110M640 210h80M720 194h120M-200 176h130M-260 200h90M-150 220h120" />
@@ -126,6 +126,40 @@ const mont = 'M96 150 L128 141 L139 124 L154 118 L159 103 L171 99 L174 84 L184 7
     .vapeur path:nth-child(2) { animation-delay: 1.4s; }
     .vapeur path:nth-child(3) { animation-delay: 2.8s; }
   }
+
+  /* ---------- Entrée de la page (une seule fois, au chargement) ----------
+     Le texte monte en cascade (60 ms d'écart), le nom se dévoile par le bas
+     comme un grain qui sort du sac ; puis le Mont émerge de la grève, la marée
+     scintille et le soleil se pose. Purement CSS : rien ne bloque le clic. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__texte > * { animation: monte 600ms var(--ease-out) both; }
+    .hero__texte > :nth-child(1) { animation-delay: 0ms; }
+    .hero__texte > :nth-child(2) { animation-delay: 60ms; }
+    .hero__texte > :nth-child(3) { animation-delay: 140ms; }
+    .hero__texte > :nth-child(4) { animation-delay: 200ms; }
+    .hero__texte > :nth-child(5) { animation-delay: 260ms; }
+    .hero__nom { animation: devoile 800ms var(--ease-out) 60ms both; }
+
+    .mont, .reflet { transform-box: fill-box; transform-origin: 50% 100%; }
+    .mont { animation: emerge 1100ms var(--ease-out) 250ms both; }
+    .reflet { transform-origin: 50% 0; animation: emerge-reflet 1100ms var(--ease-out) 250ms both; }
+    .soleil { transform-box: fill-box; transform-origin: center; animation: pose 1200ms var(--ease-out) 450ms both; }
+    .vagues path { animation: maree 7s ease-in-out infinite alternate; }
+    .vagues path:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
+
+    /* En défilant, l'illustration glisse un peu moins vite que la page (profondeur) */
+    @supports (animation-timeline: scroll()) {
+      .hero__baie svg { animation: parallaxe linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    }
+  }
+  @keyframes monte { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes devoile { from { clip-path: inset(100% 0 0 0); transform: translateY(18%); } to { clip-path: inset(-10% 0 -10% 0); transform: none; } }
+  @keyframes emerge { from { opacity: 0; transform: translateY(10%) scaleY(.94); } }
+  @keyframes emerge-reflet { from { opacity: 0; transform: scaleY(.6); } }
+  @keyframes pose { from { opacity: 0; transform: translateY(-14px) scale(.92); } }
+  @keyframes maree { from { transform: translateX(-6px); opacity: .55; } to { transform: translateX(6px); opacity: 1; } }
+  @keyframes parallaxe { to { translate: 0 12%; } }
+
   @keyframes vapeur {
     0%   { opacity: 0;   transform: translateY(6px) scaleY(.7); }
     35%  { opacity: .45; }
