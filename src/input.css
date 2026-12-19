@@ -1,0 +1,21 @@
+/* MontCafé — source Tailwind v4. Recompiler après modification des classes :
+   npx @tailwindcss/cli -i src/input.css -o assets/styles.css --minify */
+@import "tailwindcss";
+@source "../*.html";
+
+@theme {
+  --color-creme: #faf6ef;
+  --color-creme-2: #f1e8d9;
+  --color-expresso: #2b1a10;
+  --color-expresso-2: #4a2f1e;
+  --color-dore: #c9a35a;
+  --color-dore-fonce: #7a5a1e;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  :target { scroll-margin-top: 7rem; }
+  summary::-webkit-details-marker { display: none; }
+}

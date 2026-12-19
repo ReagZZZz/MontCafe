@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Ajouter « Sitemap: https://DOMAINE/sitemap.xml » quand le domaine est connu.

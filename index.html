@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!--
+  MontCafé — site vitrine réalisé par IndexMap (https://indexmap.fr), d'après le Template Maître v1.0.
+  HTML5 + Tailwind CSS précompilé (assets/styles.css). Zéro JavaScript, zéro cookie, zéro service tiers chargé.
+  Règle : toute info non fournie par le client reste marquée [À CONFIRMER PAR LE CLIENT]. Aucun avis, prix, produit ou origine inventé.
+  FAQ : le texte visible (#faq) et le JSON-LD FAQPage doivent rester IDENTIQUES. Modifier aux deux endroits.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MontCafé — Torréfacteur artisanal à Avranches (50)</title>
+  <meta name="description" content="MontCafé, torréfacteur artisanal au 3-5 Place Saint-Aubert à Avranches (50). Café fraîchement torréfié en boutique, noté 5/5 sur Google.">
+  <!-- Domaine définitif à confirmer : ajouter alors <link rel="canonical" href="https://DOMAINE/"> et <meta property="og:url" content="https://DOMAINE/"> -->
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2b1a10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b1a10'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' fill='%23c9a35a' transform='rotate(30 16 16)'/%3E%3Cpath d='M12 9c5 4 3 10 8 14' stroke='%232b1a10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="MontCafé">
+  <meta property="og:title" content="MontCafé — Torréfacteur artisanal à Avranches (50)">
+  <meta property="og:description" content="Café fraîchement torréfié en boutique, en grains ou moulu à la demande. 3-5 Place Saint-Aubert, 50300 Avranches.">
+  <!-- Optionnel : <meta property="og:image" content="https://DOMAINE/images/boutique-partage.jpg"> (photo réelle 1200x630) -->
+
+  <link rel="stylesheet" href="/assets/styles.css">
+
+  <!-- Données structurées. Pas d'aggregateRating : Google ignore les notes auto-déclarées sur le site de l'entreprise
+       (et le nombre d'avis n'est pas fourni). La note est affichée en clair avec un lien vers Google.
+       À ajouter quand ils seront connus : "url" (domaine), "email", "geo" (coordonnées du point de la fiche Google), "image". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "@id": "#montcafe",
+        "name": "MontCafé",
+        "legalName": "SAS MONTCAFÉ",
+        "description": "Torréfacteur artisanal à Avranches (Manche) : café fraîchement torréfié en boutique, en grains ou moulu à la demande selon votre cafetière, et conseils personnalisés.",
+        "telephone": "+33233603799",
+        "founder": { "@type": "Person", "name": "Laurent Masotta" },
+        "identifier": [
+          { "@type": "PropertyValue", "propertyID": "SIREN", "value": "941369209" },
+          { "@type": "PropertyValue", "propertyID": "SIRET", "value": "94136920900015" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3-5 Place Saint-Aubert",
+          "postalCode": "50300",
+          "addressLocality": "Avranches",
+          "addressRegion": "Normandie",
+          "addressCountry": "FR"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=MontCaf%C3%A9%2C%203-5%20Place%20Saint-Aubert%2C%2050300%20Avranches",
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Friday"], "opens": "10:00", "closes": "12:30" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Friday"], "opens": "13:30", "closes": "19:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday"], "opens": "13:30", "closes": "19:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "13:30" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "15:00", "closes": "19:00" }
+        ],
+        "areaServed": { "@type": "City", "name": "Avranches" },
+        "knowsAbout": ["Torréfaction artisanale de café", "Café en grains", "Mouture du café selon la cafetière"],
+        "sameAs": [
+          "https://www.instagram.com/montcafe_avranches/",
+          "https://www.facebook.com/profile.php?id=61582421259569"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Où se trouve MontCafé à Avranches ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "MontCafé est situé au 3-5 Place Saint-Aubert, 50300 Avranches, dans le centre-ville. L'itinéraire est disponible sur Google Maps depuis ce site." }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels sont les horaires d'ouverture de MontCafé ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "La boutique est ouverte le mardi et le vendredi de 10h à 12h30 et de 13h30 à 19h, le mercredi et le jeudi de 13h30 à 19h, et le samedi de 8h30 à 13h30 et de 15h à 19h. Elle est fermée le lundi et le dimanche." }
+          },
+          {
+            "@type": "Question",
+            "name": "Peut-on faire moudre son café sur place ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les cafés de MontCafé sont moulus à la demande en boutique, avec une mouture adaptée à votre cafetière." }
+          },
+          {
+            "@type": "Question",
+            "name": "Proposez-vous du café en grains ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Tous les cafés fraîchement torréfiés par MontCafé sont disponibles en grains, ou moulus sur place si vous le préférez." }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment suivre les arrivages et l'actualité de MontCafé ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Suivez MontCafé sur Instagram (@montcafe_avranches) et sur Facebook pour l'actualité de la boutique. Vous pouvez aussi appeler le 02 33 60 37 99 pour savoir ce qui est disponible." }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment contacter MontCafé ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Par téléphone au 02 33 60 37 99, directement en boutique au 3-5 Place Saint-Aubert à Avranches pendant les horaires d'ouverture, ou via les pages Instagram et Facebook de MontCafé." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-creme font-sans text-expresso antialiased pb-20 md:pb-0">
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Aller au contenu</a>
+
+  <!-- 1. EN-TÊTE -->
+  <header class="sticky top-0 z-40 border-b border-creme-2 bg-creme/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <a href="/" class="font-serif text-2xl font-bold tracking-tight text-expresso">Mont<span class="text-dore-fonce">Café</span></a>
+      <nav aria-label="Navigation principale" class="hidden items-center gap-7 text-sm font-medium text-expresso-2 md:flex">
+        <a href="#boutique" class="hover:text-dore-fonce">La boutique</a>
+        <a href="#cafes" class="hover:text-dore-fonce">Nos cafés</a>
+        <a href="#horaires" class="hover:text-dore-fonce">Horaires &amp; Accès</a>
+        <a href="#faq" class="hover:text-dore-fonce">FAQ</a>
+      </nav>
+      <a href="tel:+33233603799" class="inline-flex items-center gap-2 rounded-full bg-expresso px-4 py-2 text-sm font-bold whitespace-nowrap text-creme hover:bg-expresso-2">
+        <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span>02&nbsp;33&nbsp;60&nbsp;37&nbsp;99</span>
+      </a>
+    </div>
+    <!-- Ancres sur mobile (sans JavaScript) -->
+    <nav aria-label="Navigation mobile" class="border-t border-creme-2 md:hidden">
+      <div class="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 py-2 text-sm font-medium whitespace-nowrap text-expresso-2">
+        <a href="#boutique" class="py-1">La boutique</a>
+        <a href="#cafes" class="py-1">Nos cafés</a>
+        <a href="#horaires" class="py-1">Horaires &amp; Accès</a>
+        <a href="#faq" class="py-1">FAQ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- 2. HERO LOCAL -->
+    <section id="boutique" class="bg-expresso text-creme">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
+        <div>
+          <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-dore/40 px-3 py-1 text-sm text-dore">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Avranches · Place Saint-Aubert
+          </p>
+          <h1 class="font-serif text-4xl leading-tight font-bold sm:text-5xl">Torréfacteur artisanal au cœur d’Avranches</h1>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-creme-2">Au 3-5 Place Saint-Aubert, MontCafé torréfie son café sur place. Repartez avec un café fraîchement torréfié, en grains ou moulu à la demande pour votre cafetière.</p>
+          <p class="mt-4 inline-flex items-center gap-2 text-creme">
+            <span aria-hidden="true" class="tracking-widest text-dore">★★★★★</span>
+            <span><strong>5,0/5 sur Google</strong> · <a href="https://www.google.com/maps/search/?api=1&amp;query=MontCaf%C3%A9%2C%203-5%20Place%20Saint-Aubert%2C%2050300%20Avranches" class="underline decoration-dore underline-offset-4 hover:text-dore" rel="noopener">voir les avis</a></span>
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=MontCaf%C3%A9%2C%203-5%20Place%20Saint-Aubert%2C%2050300%20Avranches" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-dore px-6 py-4 text-lg font-bold text-expresso hover:bg-creme">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
+              Nous trouver <span class="sr-only">(itinéraire Google Maps)</span>
+            </a>
+            <a href="tel:+33233603799" class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-creme px-6 py-4 text-lg font-bold text-creme hover:bg-creme hover:text-expresso">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              Appeler la boutique
+            </a>
+          </div>
+        </div>
+
+        <!-- [PHOTO BOUTIQUE] : remplacer ce bloc par une photo RÉELLE de la boutique (WebP, ~1200x900, < 150 Ko) :
+             <img src="/images/boutique-montcafe.webp" width="1200" height="900" alt="La boutique MontCafé, Place Saint-Aubert à Avranches" fetchpriority="high" class="aspect-[4/3] w-full rounded-3xl object-cover"> -->
+        <div role="img" aria-label="Emplacement réservé à la photo de la boutique" class="flex aspect-[4/3] w-full items-center justify-center rounded-3xl border-2 border-dashed border-dore/50 bg-expresso-2">
+          <p class="px-6 text-center font-semibold tracking-wide text-dore">[PHOTO BOUTIQUE]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EN BOUTIQUE (aucun prix, aucune origine, aucune vente en ligne) -->
+    <section id="cafes" aria-labelledby="titre-cafes">
+      <div class="mx-auto max-w-6xl px-4 py-16">
+        <p class="text-sm font-semibold tracking-widest text-dore-fonce uppercase">Nos cafés</p>
+        <h2 id="titre-cafes" class="mt-2 font-serif text-3xl font-bold">En boutique</h2>
+        <p class="mt-3 max-w-2xl text-expresso-2">Tout se passe en boutique, Place Saint-Aubert : on vous conseille, on torréfie, on moud.</p>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="rounded-2xl border border-creme-2 bg-white p-6">
+            <svg aria-hidden="true" class="h-9 w-9 text-dore-fonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 5.5c4 3 2 9 7 13"/></svg>
+            <h3 class="mt-4 font-serif text-xl font-bold">Cafés fraîchement torréfiés</h3>
+            <p class="mt-2 text-expresso-2">Torréfiés sur place à Avranches, en grains ou moulus sur mesure selon votre cafetière.</p>
+          </li>
+          <li class="rounded-2xl border border-creme-2 bg-white p-6">
+            <svg aria-hidden="true" class="h-9 w-9 text-dore-fonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+            <h3 class="mt-4 font-serif text-xl font-bold">Conseils personnalisés</h3>
+            <p class="mt-2 text-expresso-2">Vos goûts, votre machine, votre façon de boire le café : on vous aide à choisir en boutique.</p>
+          </li>
+          <li class="rounded-2xl border border-dashed border-dore bg-creme-2/50 p-6">
+            <svg aria-hidden="true" class="h-9 w-9 text-dore-fonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M7 3v2M11 3v2M15 3v2"/></svg>
+            <h3 class="mt-4 font-serif text-xl font-bold">[À CONFIRMER PAR LE CLIENT]</h3>
+            <p class="mt-2 text-expresso-2">Thés, chocolats, accessoires ou offre pour les professionnels (cafés, restaurants) : à préciser par MontCafé. Supprimer cette carte si rien de tout cela n'est proposé.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. HORAIRES, ACCÈS & RÉSEAUX -->
+    <section id="horaires" aria-labelledby="titre-horaires" class="border-y border-creme-2 bg-white">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
+        <div>
+          <p class="text-sm font-semibold tracking-widest text-dore-fonce uppercase">Venir à la boutique</p>
+          <h2 id="titre-horaires" class="mt-2 font-serif text-3xl font-bold">Horaires, accès &amp; réseaux</h2>
+          <!-- Horaires fournis par le client le 19/12/2026. À confirmer si besoin (et vérifier qu'ils sont identiques sur la fiche Google). -->
+          <table class="mt-8 w-full text-left">
+            <caption class="sr-only">Horaires d'ouverture de MontCafé</caption>
+            <tbody class="divide-y divide-creme-2">
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Lundi</th><td class="py-3 text-expresso-2">Fermé</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Mardi</th><td class="py-3">10h – 12h30 · 13h30 – 19h</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Mercredi</th><td class="py-3">13h30 – 19h</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Jeudi</th><td class="py-3">13h30 – 19h</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Vendredi</th><td class="py-3">10h – 12h30 · 13h30 – 19h</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Samedi</th><td class="py-3">8h30 – 13h30 · 15h – 19h</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-semibold">Dimanche</th><td class="py-3 text-expresso-2">Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col gap-6 md:pt-14">
+          <div class="rounded-2xl bg-creme p-6">
+            <h3 class="font-serif text-xl font-bold">Adresse</h3>
+            <address class="mt-2 not-italic leading-relaxed">MontCafé<br>3-5 Place Saint-Aubert<br>50300 Avranches</address>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=MontCaf%C3%A9%2C%203-5%20Place%20Saint-Aubert%2C%2050300%20Avranches" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-expresso px-5 py-3 font-bold text-creme hover:bg-expresso-2">Itinéraire Google Maps</a>
+              <a href="tel:+33233603799" class="inline-flex items-center justify-center rounded-full border-2 border-expresso px-5 py-3 font-bold hover:bg-expresso hover:text-creme">02&nbsp;33&nbsp;60&nbsp;37&nbsp;99</a>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-creme p-6">
+            <h3 class="font-serif text-xl font-bold">Suivre MontCafé</h3>
+            <ul class="mt-4 flex flex-col gap-3 sm:flex-row">
+              <li><a href="https://www.instagram.com/montcafe_avranches/" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-expresso/20 bg-white px-4 py-2 font-semibold hover:border-dore-fonce">
+                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                Instagram <span class="sr-only">de MontCafé</span></a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61582421259569" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-expresso/20 bg-white px-4 py-2 font-semibold hover:border-dore-fonce">
+                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.6 2 14.5 2 12.1 2 10.5 3.5 10.5 6.1V8H8v3.2h2.5V22H14V11.2h2.6L17 8z"/></svg>
+                Facebook <span class="sr-only">de MontCafé</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ LOCALE (texte IDENTIQUE au JSON-LD FAQPage) -->
+    <section id="faq" aria-labelledby="titre-faq">
+      <div class="mx-auto max-w-3xl px-4 py-16">
+        <p class="text-sm font-semibold tracking-widest text-dore-fonce uppercase">Questions fréquentes</p>
+        <h2 id="titre-faq" class="mt-2 font-serif text-3xl font-bold">MontCafé, torréfacteur à Avranches : vos questions</h2>
+        <div class="mt-8 divide-y divide-creme-2 rounded-2xl border border-creme-2 bg-white">
+          <details class="group p-5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Où se trouve MontCafé à Avranches ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">MontCafé est situé au 3-5 Place Saint-Aubert, 50300 Avranches, dans le centre-ville. L'itinéraire est disponible sur Google Maps depuis ce site.</p>
+          </details>
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Quels sont les horaires d'ouverture de MontCafé ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">La boutique est ouverte le mardi et le vendredi de 10h à 12h30 et de 13h30 à 19h, le mercredi et le jeudi de 13h30 à 19h, et le samedi de 8h30 à 13h30 et de 15h à 19h. Elle est fermée le lundi et le dimanche.</p>
+          </details>
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Peut-on faire moudre son café sur place ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">Oui. Les cafés de MontCafé sont moulus à la demande en boutique, avec une mouture adaptée à votre cafetière.</p>
+          </details>
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Proposez-vous du café en grains ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">Oui. Tous les cafés fraîchement torréfiés par MontCafé sont disponibles en grains, ou moulus sur place si vous le préférez.</p>
+          </details>
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Comment suivre les arrivages et l'actualité de MontCafé ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">Suivez MontCafé sur Instagram (@montcafe_avranches) et sur Facebook pour l'actualité de la boutique. Vous pouvez aussi appeler le 02 33 60 37 99 pour savoir ce qui est disponible.</p>
+          </details>
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"><h3>Comment contacter MontCafé ?</h3><span aria-hidden="true" class="text-xl text-dore-fonce transition group-open:rotate-45">+</span></summary>
+            <p class="mt-3 text-expresso-2">Par téléphone au 02 33 60 37 99, directement en boutique au 3-5 Place Saint-Aubert à Avranches pendant les horaires d'ouverture, ou via les pages Instagram et Facebook de MontCafé.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. PIED DE PAGE (NAP identique à la fiche Google) -->
+  <footer class="bg-expresso text-creme-2">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm sm:grid-cols-2">
+      <div>
+        <p class="font-serif text-2xl font-bold text-creme">Mont<span class="text-dore">Café</span></p>
+        <p class="mt-1">Torréfacteur artisanal à Avranches</p>
+        <address class="mt-4 not-italic leading-relaxed">
+          3-5 Place Saint-Aubert, 50300 Avranches<br>
+          <a href="tel:+33233603799" class="inline-block py-1 font-semibold text-creme hover:text-dore">02&nbsp;33&nbsp;60&nbsp;37&nbsp;99</a><br>
+          E-mail : [À CONFIRMER PAR LE CLIENT]
+        </address>
+      </div>
+      <div class="sm:text-right">
+        <p><a href="https://www.instagram.com/montcafe_avranches/" rel="noopener" class="inline-block py-1 underline hover:text-dore">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61582421259569" rel="noopener" class="inline-block py-1 underline hover:text-dore">Facebook</a></p>
+        <p class="mt-2"><a href="/mentions-legales.html" class="inline-block py-1 underline hover:text-dore">Mentions légales</a></p>
+        <p class="mt-6 text-xs text-creme-2/80">Site réalisé par <a href="https://indexmap.fr" class="underline hover:text-dore">IndexMap — Avranches</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barre d'appel fixe sur mobile -->
+  <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-expresso-2 bg-expresso p-2 md:hidden">
+    <a href="tel:+33233603799" class="inline-flex items-center justify-center rounded-full bg-dore py-3 font-bold text-expresso">Appeler</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=MontCaf%C3%A9%2C%203-5%20Place%20Saint-Aubert%2C%2050300%20Avranches" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-creme py-3 font-bold text-creme">Itinéraire</a>
+  </div>
+</body>
+</html>
