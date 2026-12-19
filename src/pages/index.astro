@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/config/site';
+import { faqAccueil, faqPage, localBusiness } from '@/lib/seo';
+import Hero from '@/components/Hero.astro';
+import Preuves from '@/components/Preuves.astro';
+import Services from '@/components/Services.astro';
+import Realisations from '@/components/Realisations.astro';
+import Zone from '@/components/Zone.astro';
+import Tarifs from '@/components/Tarifs.astro';
+import Equipe from '@/components/Equipe.astro';
+import Faq from '@/components/Faq.astro';
+import Avis from '@/components/Avis.astro';
+import Contact from '@/components/Contact.astro';
+
+const faq = faqAccueil();
+const sections = { hero: Hero, preuves: Preuves, services: Services, realisations: Realisations, zone: Zone, tarifs: Tarifs, equipe: Equipe, avis: Avis, contact: Contact };
+const titre = `${site.titreLocal} | ${site.identite.nom}`;
+const description = `${site.identite.nom}, ${site.identite.metier.toLowerCase()} à ${site.identite.ville} et dans un rayon de ${site.zone.rayonKm} km. ${site.nap.telephone}.`;
+---
+<Base titre={titre} description={description} jsonld={[localBusiness(), faqPage(faq)]}>
+  {site.sections.map((id) => { if (id === 'faq') return <Faq faq={faq} />; const S = sections[id]; return <S />; })}
+</Base>

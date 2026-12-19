@@ -1,0 +1,20 @@
+---
+import { site } from '@/config/site';
+import { formatCreneau, telHref } from '@/lib/seo';
+import Devis from './Devis.astro';
+const n = site.nap;
+const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${n.nom}, ${n.adresse.rue}, ${n.adresse.codePostal} ${n.adresse.ville}`)}`;
+---
+<section id="contact" class="section bg-white" data-reveal>
+  <div class="conteneur grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="h2">Contacter {n.nom}</h2>
+      <p class="mt-4"><a href={telHref} class="btn btn-principal">{n.telephone}</a></p>
+      {n.email && <p class="mt-3"><a href={`mailto:${n.email}`} class="underline">{n.email}</a></p>}
+      <address class="mt-4 not-italic">{n.adresse.rue}, {n.adresse.codePostal} {n.adresse.ville}</address>
+      <p class="mt-2"><a href={itineraire} rel="noopener" class="underline">Itinéraire</a></p>
+      <ul class="mt-4">{site.horaires.map((c) => <li>{formatCreneau(c)}</li>)}</ul>
+    </div>
+    {site.options.devis && <Devis />}
+  </div>
+</section>

@@ -1,0 +1,10 @@
+---
+interface Props { etapes: { nom: string; chemin: string }[] }
+const { etapes } = Astro.props;
+---
+<nav aria-label="Fil d'Ariane" class="text-sm">
+  <ol class="flex flex-wrap gap-1">
+    <li><a href="/" class="underline">Accueil</a></li>
+    {etapes.map((e, i) => <li>/ {i === etapes.length - 1 ? <span aria-current="page">{e.nom}</span> : <a href={e.chemin} class="underline">{e.nom}</a>}</li>)}
+  </ol>
+</nav>

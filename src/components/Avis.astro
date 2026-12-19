@@ -1,0 +1,22 @@
+---
+// Avis réels uniquement, chacun avec un lien vers sa source publique.
+import { site } from '@/config/site';
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+---
+{site.avis.length > 0 && (
+  <section id="avis" class="section bg-white" data-reveal>
+    <div class="conteneur">
+      <h2 class="h2">Ce que disent nos clients</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {site.avis.map((a) => (
+          <li class="carte">
+            <p aria-label={`Note : ${a.note} sur 5`} class="text-accent">{'★'.repeat(a.note)}{'☆'.repeat(5 - a.note)}</p>
+            <blockquote class="mt-3">« {a.texte} »</blockquote>
+            <p class="mt-3 text-sm">{a.auteur} · {fmt.format(new Date(a.date))} · <a href={a.source} rel="noopener" class="underline">voir la source</a></p>
+          </li>
+        ))}
+      </ul>
+      {site.liens.googleBusiness && <p class="mt-6"><a href={site.liens.googleBusiness} rel="noopener" class="font-semibold text-primaire underline">Tous nos avis sur Google</a></p>}
+    </div>
+  </section>
+)}

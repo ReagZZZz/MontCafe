@@ -1,0 +1,11 @@
+---
+import { site } from '@/config/site';
+const p = site.preuves ?? [];
+---
+{p.length > 0 && (
+  <section aria-label="Nos garanties" class="border-y border-black/10 bg-white">
+    <ul class="conteneur flex flex-wrap justify-center gap-x-8 gap-y-2 py-5 text-center font-semibold">
+      {p.map((x) => <li><span aria-hidden="true" class="text-accent">✓ </span>{x}</li>)}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,28 @@
+---
+import { site } from '@/config/site';
+import { formatCreneau, telHref } from '@/lib/seo';
+const n = site.nap;
+const liens = Object.entries(site.liens).filter(([, v]) => v) as [string, string][];
+const noms: Record<string, string> = { googleBusiness: 'Fiche Google', facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+---
+<footer class="bg-primaire text-white">
+  <div class="conteneur grid gap-8 py-12 md:grid-cols-3">
+    <address class="not-italic">
+      <p class="font-titre text-lg font-semibold">{n.nom}</p>
+      <p>{n.adresse.rue}<br />{n.adresse.codePostal} {n.adresse.ville}</p>
+      <p><a href={telHref} class="underline">{n.telephone}</a></p>
+      {n.email && <p><a href={`mailto:${n.email}`} class="underline">{n.email}</a></p>}
+    </address>
+    <div>
+      <p class="font-semibold">Horaires</p>
+      <ul>{site.horaires.map((c) => <li>{formatCreneau(c)}</li>)}</ul>
+      {site.horairesNote && <p class="mt-2">{site.horairesNote}</p>}
+    </div>
+    <ul class="space-y-1">
+      {liens.map(([k, v]) => <li><a href={v} rel="noopener" class="underline">{noms[k] ?? k}</a></li>)}
+      <li><a href="/mentions-legales/" class="underline">Mentions légales</a></li>
+      <li><a href="/confidentialite/" class="underline">Politique de confidentialité</a></li>
+    </ul>
+  </div>
+  <p class="conteneur pb-6 text-sm opacity-80">© {new Date().getFullYear()} {site.juridique.raisonSociale} · Site réalisé par <a href="https://indexmap.fr" class="underline">IndexMap</a></p>
+</footer>

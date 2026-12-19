@@ -1,0 +1,10 @@
+---
+// Image optimisée AVIF/WebP, dimensions explicites ; lazy sauf hero (prioritaire).
+import { Picture } from 'astro:assets';
+import { image } from '@/lib/images';
+import type { Image } from '@/config/types';
+interface Props { img: Image; largeurs: number[]; sizes: string; prioritaire?: boolean; class?: string }
+const { img, largeurs, sizes, prioritaire = false, class: cls } = Astro.props;
+---
+<Picture src={image(img.src)} alt={img.alt} formats={['avif', 'webp']} widths={largeurs} sizes={sizes}
+  loading={prioritaire ? 'eager' : 'lazy'} fetchpriority={prioritaire ? 'high' : 'auto'} decoding="async" class={cls} />

@@ -1,0 +1,46 @@
+---
+import '@/styles/global.css';
+import { getImage } from 'astro:assets';
+import { site } from '@/config/site';
+import { url } from '@/lib/seo';
+import { image } from '@/lib/images';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import BarreMobile from '@/components/BarreMobile.astro';
+
+interface Props { titre: string; description: string; jsonld?: object[]; noindex?: boolean }
+const { titre, description, jsonld = [], noindex = false } = Astro.props;
+const canonical = url(Astro.url.pathname);
+const og = site.photos.hero ? url((await getImage({ src: image(site.photos.hero.src), width: 1200, format: 'jpg' })).src) : undefined;
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.identite.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="theme-color" content={site.couleurs.primaire} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/theme.css" />
+    {jsonld.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+  </head>
+  <body class="bg-fond pb-16 font-sans text-texte antialiased md:pb-0">
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:p-3">Aller au contenu</a>
+    <Header />
+    <main id="contenu"><slot /></main>
+    <Footer />
+    <BarreMobile />
+    <script is:inline type="module" src="/reveal.js"></script>
+  </body>
+</html>

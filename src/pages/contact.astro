@@ -1,0 +1,10 @@
+---
+import Base from '@/layouts/Base.astro';
+import Contact from '@/components/Contact.astro';
+import { site } from '@/config/site';
+import { fil } from '@/lib/seo';
+---
+<Base titre={`Contact | ${site.titreLocal} | ${site.identite.nom}`} description={`Contactez ${site.nap.nom} à ${site.identite.ville} : ${site.nap.telephone}, ${site.nap.adresse.rue}, ${site.nap.adresse.codePostal} ${site.nap.adresse.ville}.`} jsonld={[fil([{ nom: 'Contact', chemin: '/contact/' }])]}>
+  <h1 class="sr-only">Contact {site.nap.nom}</h1>
+  <Contact />
+</Base>

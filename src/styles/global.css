@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/fraunces/wght.css";
+
+@theme inline {
+  --color-primaire: var(--c-primaire);
+  --color-accent: var(--c-accent);
+  --color-fond: var(--c-fond);
+  --color-texte: var(--c-texte);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-titre: "Fraunces Variable", Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .conteneur { @apply mx-auto max-w-6xl px-4; }
+  .section { @apply py-14 md:py-20; }
+  .h2 { @apply font-titre text-3xl font-semibold text-primaire md:text-4xl; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2; }
+  .btn-principal { @apply bg-primaire text-white hover:brightness-110; }
+  .btn-second { @apply border-2 border-primaire text-primaire hover:bg-primaire hover:text-white; }
+  .carte { @apply rounded-xl border border-black/10 bg-white p-6 shadow-sm; }
+}
+
+[data-reveal] { transition: opacity .6s ease, transform .6s ease; }
+.reveal-attente { opacity: 0; transform: translateY(1.25rem); }
+
+/* Hero animé (option heroAnime) : dégradé lent, décoratif, sans impact LCP */
+.hero-anime::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .25;
+  background: linear-gradient(120deg, var(--c-primaire), var(--c-accent), var(--c-primaire));
+  background-size: 300% 300%; animation: hero-degrade 18s ease infinite;
+}
+@keyframes hero-degrade { 50% { background-position: 100% 50%; } }

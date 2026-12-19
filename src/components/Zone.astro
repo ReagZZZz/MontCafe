@@ -1,0 +1,17 @@
+---
+import { site } from '@/config/site';
+import { slugVille } from '@/lib/seo';
+---
+<section id="zone" class="section" data-reveal>
+  <div class="conteneur">
+    <h2 class="h2">Zone d'intervention autour de {site.identite.ville}</h2>
+    <p class="mt-4">Nous intervenons dans un rayon de {site.zone.rayonKm} km autour de {site.identite.ville} :</p>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {site.zone.villes.map((v) => (
+        <li class="rounded-full border border-primaire/30 px-3 py-1">
+          {site.zone.pagesVilles && v !== site.identite.ville ? <a href={`/zone/${slugVille(v)}/`} class="underline">{v}</a> : v}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

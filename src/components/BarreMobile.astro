@@ -1,0 +1,9 @@
+---
+// Barre d'action fixe mobile (< 768 px, testée à 375 px) : appel + contact toujours visibles.
+import { site } from '@/config/site';
+import { telHref } from '@/lib/seo';
+---
+<nav aria-label="Actions rapides" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-black/10 bg-fond md:hidden">
+  <a href={telHref} class="btn btn-principal rounded-none">Appeler</a>
+  <a href="/contact/" class="btn rounded-none text-primaire">{site.options.devis ? 'Devis gratuit' : site.nap.email ? 'Nous écrire' : 'Nous trouver'}</a>
+</nav>

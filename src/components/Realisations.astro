@@ -1,0 +1,21 @@
+---
+// Galerie statique (pas de carrousel automatique).
+import { site } from '@/config/site';
+import Img from './Img.astro';
+const r = site.realisations ?? [];
+---
+{r.length > 0 && (
+  <section id="realisations" class="section bg-white" data-reveal>
+    <div class="conteneur">
+      <h2 class="h2">Nos réalisations</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {r.map((x) => (
+          <li><figure>
+            <Img img={x} largeurs={[400, 700]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="aspect-4/3 w-full rounded-lg object-cover" />
+            <figcaption class="mt-2 text-sm">{x.titre}</figcaption>
+          </figure></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

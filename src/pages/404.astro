@@ -1,0 +1,10 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/config/site';
+---
+<Base titre={`Page introuvable | ${site.identite.nom}`} description="Cette page n'existe pas." noindex>
+  <div class="conteneur py-16 text-center">
+    <h1 class="font-titre text-3xl font-semibold text-primaire">Page introuvable</h1>
+    <p class="mt-6"><a href="/" class="btn btn-second">Retour à l'accueil</a></p>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+---
+import { site } from '@/config/site';
+const t = site.tarifs ?? [];
+const titre = site.preset.schemaType === 'Restaurant' ? 'Notre carte' : 'Nos tarifs';
+---
+{t.length > 0 && (
+  <section id="tarifs" class="section bg-white" data-reveal>
+    <div class="conteneur">
+      <h2 class="h2">{titre}</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {t.map((g) => (
+          <div class="carte">
+            <h3 class="text-xl font-semibold">{g.titre}</h3>
+            <dl class="mt-4 space-y-3">
+              {g.lignes.map((l) => (
+                <div>
+                  <div class="flex justify-between gap-4"><dt class="font-medium">{l.libelle}</dt><dd class="font-semibold whitespace-nowrap">{l.prix}</dd></div>
+                  {l.detail && <dd class="text-sm opacity-80">{l.detail}</dd>}
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

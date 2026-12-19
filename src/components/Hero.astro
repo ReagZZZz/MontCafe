@@ -1,0 +1,20 @@
+---
+import { site } from '@/config/site';
+import { telHref } from '@/lib/seo';
+import Img from './Img.astro';
+const hero = site.photos.hero;
+---
+<section class:list={['relative isolate overflow-hidden', { 'hero-anime': site.options.heroAnime }]}>
+  <div class="conteneur grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
+    <div>
+      <h1 class="font-titre text-4xl leading-tight font-semibold text-primaire md:text-5xl">{site.titreLocal}</h1>
+      <p class="mt-4 text-lg">{site.identite.slogan ?? site.identite.description}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={telHref} class="btn btn-principal">{site.preset.ctaPrincipal} · {site.nap.telephone}</a>
+        <a href="/contact/" class="btn btn-second">{site.options.devis ? 'Demande de devis' : 'Nous contacter'}</a>
+      </div>
+      {site.horairesNote && <p class="mt-4 text-sm font-semibold">{site.horairesNote}</p>}
+    </div>
+    {hero && <Img img={hero} largeurs={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" prioritaire class="aspect-4/3 w-full rounded-xl object-cover" />}
+  </div>
+</section>

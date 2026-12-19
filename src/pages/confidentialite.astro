@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/config/site';
+const j = site.juridique;
+---
+<Base titre={`Politique de confidentialité | ${site.identite.nom}`} description={`Protection des données personnelles sur le site de ${j.raisonSociale}.`}>
+  <article class="conteneur max-w-3xl space-y-4 py-12 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold">
+    <h1 class="font-titre text-3xl font-semibold text-primaire">Politique de confidentialité</h1>
+    <h2>Cookies et mesure d'audience</h2>
+    <p>Ce site ne dépose aucun cookie publicitaire ni traceur. Aucun outil de mesure d'audience tiers n'est utilisé.</p>
+    {site.options.devis ? (<>
+      <h2>Formulaire de demande de devis</h2>
+      <p>Responsable du traitement : {j.raisonSociale}, {site.nap.adresse.rue}, {site.nap.adresse.codePostal} {site.nap.adresse.ville}.</p>
+      <p>Données collectées : nom, téléphone, e-mail et commune (facultatifs), message. Finalité : répondre à votre demande (base légale : mesures précontractuelles). Conservation : 3 ans après le dernier contact.</p>
+      <p>Protection anti-spam : Cloudflare Turnstile vérifie que l'envoi provient d'un humain, sans cookie publicitaire. Votre adresse IP est traitée de façon temporaire pour limiter les abus.</p>
+    </>) : (
+      <p>Ce site ne comporte aucun formulaire : aucune donnée personnelle n'est collectée en ligne. Si vous nous contactez par téléphone ou e-mail, vos données servent uniquement à vous répondre.</p>
+    )}
+    <h2>Vos droits</h2>
+    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Écrivez à {site.nap.email ?? site.nap.adresse.rue + ', ' + site.nap.adresse.codePostal + ' ' + site.nap.adresse.ville}. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" class="underline">cnil.fr</a>).</p>
+    <h2>Hébergement</h2>
+    <p>Le site est hébergé par {j.hebergeur.nom}, qui traite les journaux techniques (adresse IP) pour la sécurité du service.</p>
+  </article>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { site } from '@/config/site';
+import Img from './Img.astro';
+---
+{site.services.length > 0 && (
+  <section id="services" class="section" data-reveal>
+    <div class="conteneur">
+      <h2 class="h2">Nos services à {site.identite.ville}</h2>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {site.services.map((s) => (
+          <li class="carte flex flex-col">
+            {s.image && <Img img={s.image} largeurs={[400, 700]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="mb-4 aspect-3/2 w-full rounded-lg object-cover" />}
+            <h3 class="text-xl font-semibold">{s.titre}</h3>
+            <p class="mt-2 grow">{s.resume}</p>
+            {s.prix && <p class="mt-2 font-semibold">{s.prix}</p>}
+            <a href={`/services/${s.slug}/`} class="mt-4 font-semibold text-primaire underline">En savoir plus<span class="sr-only"> sur {s.titre}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

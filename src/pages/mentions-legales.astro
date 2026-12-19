@@ -1,0 +1,27 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/config/site';
+const j = site.juridique;
+const n = site.nap;
+---
+<Base titre={`Mentions légales | ${site.identite.nom}`} description={`Mentions légales du site de ${j.raisonSociale}.`}>
+  <article class="conteneur max-w-3xl space-y-4 py-12 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold">
+    <h1 class="font-titre text-3xl font-semibold text-primaire">Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <p>{j.raisonSociale}, {j.formeJuridique}{j.capital && ` au capital de ${j.capital}`}<br />
+      {n.adresse.rue}, {n.adresse.codePostal} {n.adresse.ville}<br />
+      SIRET : {j.siret}{j.rcsOuRm && <><br />{j.rcsOuRm}</>}{j.tva && <><br />TVA intracommunautaire : {j.tva}</>}<br />
+      Téléphone : {n.telephone}{n.email && <><br />E-mail : {n.email}</>}</p>
+    <p>Directeur de la publication : {j.directeurPublication}</p>
+    {j.assurance && <p>Assurance professionnelle : {j.assurance}</p>}
+    {j.mentionsMetier && <p>{j.mentionsMetier}</p>}
+    <h2>Hébergement</h2>
+    <p>{j.hebergeur.nom}, {j.hebergeur.adresse}{j.hebergeur.telephone && `, ${j.hebergeur.telephone}`}</p>
+    <h2>Conception</h2>
+    <p>Site réalisé par IndexMap, Avranches (<a href="https://indexmap.fr" class="underline">indexmap.fr</a>).</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, photos et éléments graphiques de ce site appartiennent à {j.raisonSociale} ou sont utilisés avec autorisation. Toute reproduction sans accord écrit est interdite.</p>
+    <h2>Médiation de la consommation</h2>
+    <p>Conformément à l'article L.612-1 du Code de la consommation, le client peut recourir gratuitement au médiateur : [À COMPLÉTER PAR LE CLIENT : nom et site du médiateur].</p>
+  </article>
+</Base>

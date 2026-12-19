@@ -1,0 +1,22 @@
+---
+// Pages ville générées seulement si zone.pagesVilles = true.
+import Base from '@/layouts/Base.astro';
+import Contact from '@/components/Contact.astro';
+import Fil from '@/components/Fil.astro';
+import { site } from '@/config/site';
+import { fil, slugVille } from '@/lib/seo';
+
+export const getStaticPaths = () =>
+  site.zone.pagesVilles ? site.zone.villes.filter((v) => v !== site.identite.ville).map((v) => ({ params: { ville: slugVille(v) }, props: { v } })) : [];
+const { v } = Astro.props as { v: string };
+const etapes = [{ nom: v, chemin: `/zone/${slugVille(v)}/` }];
+---
+<Base titre={`${site.identite.metier} à ${v} | ${site.identite.nom}`} description={`${site.nap.nom} intervient à ${v}, à moins de ${site.zone.rayonKm} km de ${site.identite.ville}. ${site.nap.telephone}.`} jsonld={[fil(etapes)]}>
+  <div class="conteneur py-10">
+    <Fil etapes={etapes} />
+    <h1 class="mt-4 font-titre text-4xl font-semibold text-primaire">{site.identite.metier} à {v}</h1>
+    <p class="mt-4 text-lg">{site.nap.nom}, basé à {site.identite.ville}, intervient à {v} pour :</p>
+    <ul class="mt-4 list-disc pl-6">{site.services.map((s) => <li><a href={`/services/${s.slug}/`} class="underline">{s.titre}</a></li>)}</ul>
+  </div>
+  <Contact />
+</Base>

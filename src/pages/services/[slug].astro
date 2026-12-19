@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+import Contact from '@/components/Contact.astro';
+import Fil from '@/components/Fil.astro';
+import Img from '@/components/Img.astro';
+import { site } from '@/config/site';
+import type { Service } from '@/config/types';
+import { faqPage, fil, idEntreprise, url } from '@/lib/seo';
+
+export const getStaticPaths = () => site.services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const chemin = `/services/${s.slug}/`;
+const etapes = [{ nom: s.titre, chemin }];
+const ld: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.titre, description: s.resume, url: url(chemin),
+    provider: { '@id': idEntreprise }, areaServed: site.zone.villes.map((v) => ({ '@type': 'City', name: v })) },
+  fil(etapes),
+];
+if (s.faq?.length) ld.push(faqPage(s.faq));
+---
+<Base titre={`${s.titre} à ${site.identite.ville} | ${site.identite.nom}`} description={s.resume} jsonld={ld}>
+  <div class="conteneur py-10">
+    <Fil etapes={etapes} />
+    <h1 class="mt-4 font-titre text-4xl font-semibold text-primaire">{s.titre} à {site.identite.ville}</h1>
+    <p class="mt-4 text-lg">{s.resume}</p>
+    {s.image && <Img img={s.image} largeurs={[480, 800, 1200]} sizes="(min-width: 1152px) 1152px, 100vw" prioritaire class="mt-6 aspect-video w-full rounded-xl object-cover" />}
+    {s.description && <div class="mt-6 max-w-3xl space-y-4">{s.description.split('\n\n').map((p) => <p>{p}</p>)}</div>}
+    {s.prix && <p class="mt-6 text-lg font-semibold">{s.prix}</p>}
+  </div>
+  {s.faq && <Faq faq={s.faq} />}
+  <Contact />
+</Base>

@@ -1,0 +1,20 @@
+---
+import { site } from '@/config/site';
+import Img from './Img.astro';
+const e = site.equipe ?? [];
+---
+{e.length > 0 && (
+  <section id="equipe" class="section" data-reveal>
+    <div class="conteneur">
+      <h2 class="h2">L'équipe</h2>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {e.map((m) => (
+          <li class="text-center">
+            {m.photo && <Img img={m.photo} largeurs={[240, 480]} sizes="240px" class="mx-auto aspect-square w-40 rounded-full object-cover" />}
+            <p class="mt-3 font-semibold">{m.nom}</p><p class="text-sm">{m.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

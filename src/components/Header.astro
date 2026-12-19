@@ -1,0 +1,16 @@
+---
+import { site } from '@/config/site';
+import { telHref } from '@/lib/seo';
+---
+<header class="sticky top-0 z-30 border-b border-black/10 bg-fond/95 backdrop-blur">
+  <div class="conteneur flex h-16 items-center justify-between gap-4">
+    <a href="/" class="font-titre text-xl font-semibold text-primaire">{site.identite.nom}</a>
+    <nav aria-label="Navigation principale" class="hidden gap-6 md:flex">
+      {site.services.length > 0 && <a href="/#services" class="hover:text-primaire">Services</a>}
+      {site.sections.includes('zone') && <a href="/#zone" class="hover:text-primaire">Zone</a>}
+      {site.sections.includes('faq') && <a href="/#faq" class="hover:text-primaire">FAQ</a>}
+      <a href="/contact/" class="hover:text-primaire">Contact</a>
+    </nav>
+    <a href={telHref} class="btn btn-principal hidden md:inline-flex">{site.nap.telephone}</a>
+  </div>
+</header>
