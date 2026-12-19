@@ -27,13 +27,21 @@ const ok = (v) => v && !String(v).startsWith('A_CONFIRMER');
     <p>{m.hebergeur.nom}{ok(m.hebergeur.adresse) && <> – {m.hebergeur.adresse}</>}<br />
       <a href={m.hebergeur.site} rel="noopener">{m.hebergeur.site}</a></p>
 
-    {ok(m.realisation) && (<><h2>Conception</h2><p>{m.realisation}</p></>)}
+    {ok(m.realisation) && (<><h2>Conception</h2><p>Site réalisé par IndexMap, Avranches (<a href="https://indexmap.fr" rel="noopener">indexmap.fr</a>).</p></>)}
 
     <h2>Propriété intellectuelle</h2>
     <p>L'ensemble des contenus de ce site (textes, photos, logo) est la propriété de {m.raisonSociale}, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
 
-    <h2>Données personnelles et cookies</h2>
-    <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. Une carte Google Maps est intégrée en page d'accueil pour indiquer l'emplacement de la boutique ; Google peut déposer ses propres cookies à son affichage, conformément à sa politique de confidentialité.</p>
+    <h2>Cookies</h2>
+    <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les liens vers Google Maps, Instagram et Facebook ouvrent ces services dans un nouvel onglet, soumis à leurs propres règles.</p>
+
+    <h2>Données personnelles (formulaire de commande)</h2>
+    <p>Responsable du traitement : {m.raisonSociale}, {m.siege}.</p>
+    <p>Le formulaire « Commander à emporter » collecte votre nom, votre téléphone, le créneau de retrait et le détail de la commande. Finalité : préparer votre commande et vous recontacter si besoin (base légale : mesures précontractuelles à votre demande). Les données sont transmises par e-mail via le service Formspree (Formspree, Inc., États-Unis) et conservées au plus 1 an après la commande.</p>
+    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition : écrivez à {ok(c.email) ? c.email : m.siege} ou appelez le {c.telephoneAffiche}. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+
+    <h2>Médiation de la consommation</h2>
+    <p>Conformément à l'article L.612-1 du Code de la consommation, vous pouvez recourir gratuitement à un médiateur de la consommation : {ok(m.mediateur) ? m.mediateur : '[À COMPLÉTER PAR LE CLIENT : nom et site du médiateur]'}.</p>
   </main>
   <Footer />
 </Base>

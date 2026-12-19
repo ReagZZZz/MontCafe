@@ -8,7 +8,7 @@ const annee = new Date().getFullYear();
   <div class="conteneur">
     <p class="pied__nom">{c.nom}</p>
     <p>{c.activite}, {c.adresse.rue}, {c.adresse.codePostal} {c.adresse.ville}<br /><a href={`tel:${c.telephone}`}>{c.telephoneAffiche}</a></p>
-    <p class="pied__bas">© {annee} {c.nom}. <a href={`${import.meta.env.BASE_URL}mentions-legales/`}>Mentions légales</a></p>
+    <p class="pied__bas">© {annee} {c.nom}. <a href={`${import.meta.env.BASE_URL}mentions-legales/`}>Mentions légales</a> · Site réalisé par <a href="https://indexmap.fr">IndexMap</a> (Avranches)</p>
   </div>
 </footer>
 

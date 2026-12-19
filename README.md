@@ -17,6 +17,8 @@ Tout est dans `src/data/site.json` : horaires, téléphone, adresse, cafés/prix
 - Visuel du hero : la baie du Mont est dessinée en SVG dans `src/components/Hero.astro` (aucune photo nécessaire).
 - Avis Google : mettre à jour `avis.note` et `avis.nombre` de temps en temps.
 - Cafés : `torrefaction` de 1 (très claire) à 5 (foncée), `notes` = 2-3 arômes.
+- `faq` : questions/réponses affichées en bas de page ET reprises telles quelles dans le JSON-LD FAQPage.
+- `mentionsLegales.mediateur` : nom et site du médiateur de la consommation (obligatoire).
 - `alerteVacances` : bandeau en haut du site, affiché uniquement si le texte n'est pas vide.
 - `commande.formulaireAction` : URL Formspree qui reçoit les commandes (voir ci-dessous).
 
@@ -48,7 +50,7 @@ Chaque commande (nom, téléphone, créneau de retrait, cafés cochés, précisi
 Laurent. Pas de paiement en ligne : le client règle au retrait, comme convenu.
 
 ## À valider avec le client avant mise en ligne
-- Adresse boutique : Google indique 5 place Saint-Aubert, le RCS 3 place Saint-Aubert (siège).
+- NAP aligné sur le brief du 19/12/2026 (3-5 Place Saint-Aubert, 02 33 60 37 99) : vérifier qu'il est identique à la fiche Google.
 - Gamme réelle, niveaux de torréfaction et prix (les cafés actuels sont des exemples, dont les noms d'assemblage « Le Saint-Aubert » et « Grève »).
 - E-mail, n° TVA intracom, comptes Instagram/Facebook, vraie photo, nom de domaine (site.json > site.url + public/robots.txt).
 

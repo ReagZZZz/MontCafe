@@ -7,7 +7,7 @@ import Icone from './Icone.astro';
 import { horaires } from '../lib/boutique.js';
 
 const c = data.commerce;
-const { itineraire, appel, embed } = liens(c);
+const { itineraire, appel } = liens(c);
 const reseaux = Object.entries(c.reseaux).filter(([, url]) => url);
 ---
 <section class="section infos" id="infos" aria-labelledby="titre-infos">
@@ -36,10 +36,11 @@ const reseaux = Object.entries(c.reseaux).filter(([, url]) => url);
         <a href={appel}>{c.telephoneAffiche}</a>
       </address>
 
-      <!-- Carte affichée directement ; loading="lazy" évite de la charger tant qu'elle n'est pas visible -->
-      <div class="carte">
-        <iframe src={embed} title="Plan d'accès" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+      <!-- Pas d'iframe Google Maps : elle dépose des cookies sans consentement. Lien direct à la place. -->
+      <a class="carte" href={c.lienGoogleMaps} target="_blank" rel="noopener">
+        <span>Voir {c.nom} sur Google Maps</span>
+        <small>Place Saint-Aubert, centre-ville d'Avranches</small>
+      </a>
 
       <a class="btn btn--contour lien-itin" href={itineraire} target="_blank" rel="noopener">
         <Icone nom="itineraire" />Itinéraire Google Maps
@@ -72,10 +73,11 @@ const reseaux = Object.entries(c.reseaux).filter(([, url]) => url);
   address { font-style: normal; margin-top: 18px; font-size: 1.15rem; line-height: 1.55; }
   address a { color: var(--t2); font-weight: 600; text-decoration: none; }
   .carte {
-    position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; margin: 22px 0 12px;
-    background: var(--baie);
+    display: grid; place-content: center; gap: 4px; text-align: center; min-height: 140px; padding: 20px;
+    border-radius: 6px; margin: 22px 0 12px; background: var(--baie); color: var(--brume); text-decoration: none;
   }
-  .carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .carte span { font-weight: 700; font-size: 1.1rem; text-decoration: underline; text-underline-offset: 3px; }
+  .carte small { opacity: .85; }
   .lien-itin { width: 100%; color: var(--brume); border-color: var(--brume); }
   .reseaux { list-style: none; padding: 0; margin: 24px 0 0; display: flex; gap: 12px; }
   .reseaux a { display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; background: #e9ebe61a; }

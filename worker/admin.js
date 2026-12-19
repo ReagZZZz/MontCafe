@@ -35,6 +35,10 @@ const egal = (a, b) => {
   return diff === 0;
 };
 
+// Compare deux mots de passe via leur empreinte SHA-256 (même longueur, temps constant)
+const empreinte = async (v) =>
+  btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))));
+
 const creerJeton = async (env) => {
   const exp = String(Date.now() + DUREE_SESSION);
   return `${exp}.${await signer(exp, env)}`;
@@ -131,7 +135,7 @@ export async function handleAdmin(request, env) {
   try {
     if (route === 'login' && request.method === 'POST') {
       const { motDePasse } = await request.json().catch(() => ({}));
-      if (typeof motDePasse === 'string' && motDePasse.length === env.ADMIN_PASSWORD.length && egal(motDePasse, env.ADMIN_PASSWORD)) {
+      if (typeof motDePasse === 'string' && egal(await empreinte(motDePasse), await empreinte(env.ADMIN_PASSWORD))) {
         return json({ jeton: await creerJeton(env) });
       }
       await new Promise((r) => setTimeout(r, 1200));

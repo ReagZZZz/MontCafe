@@ -82,6 +82,7 @@ const produitsDispo = cafes.categories.flatMap((cat) =>
           </fieldset>
 
           <button class="btn btn--plein" type="submit"><Icone nom="sac" />Envoyer ma commande</button>
+          <p class="rgpd">Vos coordonnées servent uniquement à préparer votre commande et à vous recontacter. Elles sont transmises par e-mail via Formspree. <a href="/mentions-legales/">En savoir plus</a></p>
         </form>
     </div>
   </main>
@@ -111,6 +112,9 @@ const produitsDispo = cafes.categories.flatMap((cat) =>
 
   button[type=submit] { display: inline-flex; align-items: center; gap: 8px; width: 100%; justify-content: center; }
   button :global(svg) { width: 20px; height: 20px; }
+
+  .rgpd { margin-top: 14px; font-size: .85rem; color: var(--texte-doux); }
+  .rgpd a { color: var(--baie); }
 
   .confirmation { display: none; background: #fff; border: 2px solid var(--vert); border-radius: 8px; padding: 24px; gap: 10px; }
   .confirmation:target { display: grid; }
