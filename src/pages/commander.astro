@@ -89,7 +89,7 @@ const produitsDispo = cafes.categories.flatMap((cat) =>
 </Base>
 
 <style>
-  .page-commande { padding: 32px 0 80px; max-width: 640px; }
+  .page-commande { padding-top: 32px; padding-bottom: 80px; max-width: 640px; }
   .retour { display: inline-block; margin-bottom: 18px; color: var(--baie); font-weight: 600; text-decoration: none; }
   .retour:hover { text-decoration: underline; }
   h1 { font-size: clamp(2.2rem, 8vw, 3rem); margin-bottom: 8px; }
@@ -107,7 +107,15 @@ const produitsDispo = cafes.categories.flatMap((cat) =>
 
   .choix-produits { display: grid; gap: 8px; margin-bottom: 14px; }
   .case { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #fff; border: 1.5px solid #33231c1f; border-radius: 6px; font-weight: 500; }
-  .case input { width: 20px; height: 20px; flex: none; }
+  .case input { width: 20px; height: 20px; flex: none; accent-color: var(--torref); }
+  /* Retour immédiat quand on coche un café */
+  .case { cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out); }
+  .case:active { transform: scale(0.98); }
+  .case:has(input:checked) { background: #f6efe4; border-color: var(--torref); }
+  @media (prefers-reduced-motion: no-preference) {
+    .case input:checked { animation: coche 220ms var(--ease-out); }
+  }
+  @keyframes coche { 50% { transform: scale(1.18); } }
   .case .format { color: var(--texte-doux); font-weight: 400; }
 
   button[type=submit] { display: inline-flex; align-items: center; gap: 8px; width: 100%; justify-content: center; }

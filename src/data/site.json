@@ -36,7 +36,7 @@
   },
   "alerteVacances": "",
   "commande": {
-    "delaiRetrait": "30 minutes environ",
+    "delaiRetrait": "30 minutes",
     "formulaireAction": "https://formspree.io/f/xaeovdkn"
   },
   "horaires": {

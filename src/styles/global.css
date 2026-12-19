@@ -104,6 +104,38 @@ p { margin: 0; }
 h2.a-venir { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
 h2.a-venir.vu { opacity: 1; transform: none; }
 
+/* ---------- Motion design (voir aussi Hero, Atelier, Carte) ----------
+   Règles : transform/opacity uniquement, courbes --ease-out / --ease-in-out,
+   rien ne bloque l'interaction, tout est coupé si l'appareil demande moins d'animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Changement de page en fondu enchaîné (navigateurs récents, sans JS) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 160ms var(--ease-out) both vt-sort; }
+  ::view-transition-new(root) { animation: 320ms var(--ease-out) 60ms both vt-entre; }
+
+  /* Le statut apparaît en douceur quand le script l'a calculé ; "ouvert" bat doucement */
+  .statut[data-etat] { animation: fondu 300ms var(--ease-out) both; }
+  .statut[data-etat="ouvert"]::before { animation: pouls 2.4s var(--ease-out) infinite; }
+
+  /* Blocs qui entrent dans l'écran au défilement (piloté par le scroll, CSS pur) */
+  @supports (animation-timeline: view()) {
+    .services li, .faq details, .infos .grille > div {
+      animation: entre-vue linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes vt-sort { to { opacity: 0; } }
+@keyframes vt-entre { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fondu { from { opacity: 0; } }
+@keyframes pouls {
+  0%   { box-shadow: 0 0 0 0 #3f8a4f66; }
+  70%  { box-shadow: 0 0 0 7px #3f8a4f00; }
+  100% { box-shadow: 0 0 0 7px #3f8a4f00; }
+}
+@keyframes entre-vue { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+
 @media (min-width: 768px) {
   body { padding-bottom: 0; }
   .section { padding: 104px 0; }

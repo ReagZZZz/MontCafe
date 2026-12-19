@@ -24,7 +24,14 @@ const { itineraire, appel } = liens(data.commerce);
     border-radius: 6px; font-weight: 600; font-size: .88rem; text-decoration: none;
     background: var(--torref); color: var(--brume); border: 2px solid var(--torref);
     padding: 0 6px; white-space: nowrap;
+    transition: transform 140ms var(--ease-out);
   }
+  .barre a:active { transform: scale(0.96); }
+  /* La barre glisse depuis le bas à l'arrivée, après le hero */
+  @media (prefers-reduced-motion: no-preference) {
+    .barre { animation: barre-entre 500ms var(--ease-out) 500ms both; }
+  }
+  @keyframes barre-entre { from { transform: translateY(100%); } }
   .barre a:first-child { background: transparent; color: var(--torref); }
   .barre :global(svg) { width: 18px; height: 18px; flex: none; }
   @media (max-width: 360px) { .barre a span { display: none; } }
